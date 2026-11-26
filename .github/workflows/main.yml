@@ -1,0 +1,47 @@
+name: PenguinGram APK Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android tools
+        run: |
+          sdkmanager "platforms;android-36"
+          sdkmanager "build-tools;36.0.0"
+          sdkmanager "ndk;27.2.12479018"
+          sdkmanager "cmake;3.22.1"
+
+      - name: Build PenguinGram APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --parallel :TMessagesProj_AppStandalone:assembleAfatStandalone
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PenguinGram-APK
+          path: "**/build/outputs/apk/**/*.apk"
+          if-no-files-found: error
