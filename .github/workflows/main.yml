@@ -37,7 +37,8 @@ jobs:
       - name: Build PenguinGram APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --parallel :TMessagesProj_AppStandalone:assembleAfatStandalone
+          # Build an unminified diagnostic APK first so we can isolate R8/resource-shrinking crashes.
+          ./gradlew --no-daemon --parallel :TMessagesProj_AppStandalone:assembleAfatDebug :TMessagesProj_AppStandalone:assembleAfatStandalone
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
