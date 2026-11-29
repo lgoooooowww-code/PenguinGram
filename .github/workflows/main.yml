@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
 
     steps:
       - name: Download source
@@ -24,6 +24,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install Android SDK
         uses: android-actions/setup-android@v4
 
@@ -34,15 +37,14 @@ jobs:
           sdkmanager "ndk;27.2.12479018"
           sdkmanager "cmake;3.22.1"
 
-      - name: Build PenguinGram APK
+      - name: Build diagnostic PenguinGram APK
         run: |
           chmod +x gradlew
-          # Build an unminified diagnostic APK first so we can isolate R8/resource-shrinking crashes.
-          ./gradlew --no-daemon --parallel :TMessagesProj_AppStandalone:assembleAfatDebug :TMessagesProj_AppStandalone:assembleAfatStandalone
+          ./gradlew --no-daemon :TMessagesProj_AppStandalone:assembleAfatDebug
 
-      - name: Upload APK
+      - name: Upload diagnostic APK
         uses: actions/upload-artifact@v4
         with:
-          name: PenguinGram-APK
+          name: PenguinGram-Diagnostic-APK
           path: "**/build/outputs/apk/**/*.apk"
           if-no-files-found: error
