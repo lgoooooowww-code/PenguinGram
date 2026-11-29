@@ -1,9 +1,9 @@
-## Telegram messenger for Android
+## ПингвинGram — unofficial Telegram-based Android client
 
 [Telegram](https://telegram.org) is a messaging app with a focus on speed and security. It’s superfast, simple and free.
-This repo contains the official source code for [Telegram App for Android](https://play.google.com/store/apps/details?id=org.telegram.messenger).
+This repository contains the source code for ПингвинGram, an unofficial third-party Android client based on Telegram for Android. It is not affiliated with Telegram. The app uses Telegram's API and must comply with Telegram's developer requirements and applicable open-source licenses.
 
-## Creating your Telegram Application
+## About ПингвинGram
 
 We welcome all developers to use our API and source code to create applications on our platform.
 There are several things we require from **all developers** for the moment.
